@@ -1,0 +1,5 @@
+name: SQLServer
+
+include:
+  - docker-compose_SQL19.yml
+  - docker-compose_SQL25.yml

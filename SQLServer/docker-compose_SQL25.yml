@@ -1,0 +1,20 @@
+services:
+  sql_2025:
+    image: mcr.microsoft.com/mssql/server:2025-RTM-ubuntu-22.04
+    container_name: sql_2025
+    user: root
+    ports:
+      - "1425:1433"
+    environment:
+      - MSSQL_PID=Express
+      - MSSQL_SA_PASSWORD=${SA_PASSWORD}
+      - ACCEPT_EULA=Y
+    volumes:
+      - ./db-data-system/SQL25/data:/var/opt/mssql/data
+      - ./db-data-system/SQL25/log:/var/opt/mssql/log
+      - ./db-data-system/SQL25/secrets:/var/opt/mssql/secrets
+      - ./db-data-system/SQL25/backup:/var/opt/mssql/backup
+    restart: unless-stopped
+
+volumes:
+  sql25data:

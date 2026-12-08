@@ -9,6 +9,7 @@ services:
       - MSSQL_PID=Express
       - MSSQL_SA_PASSWORD=${SA_PASSWORD}
       - ACCEPT_EULA=Y
+      - MSSQL_BACKUP_DIR=/var/opt/mssql/backup
     volumes:
       - ./db-data-system/SQL25/data:/var/opt/mssql/data
       - ./db-data-system/SQL25/log:/var/opt/mssql/log
